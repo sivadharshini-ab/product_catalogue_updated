@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html ng-app="productApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Catalog</title>
+
+  <!-- AngularJS + Routing -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="app/css/style.css">
+</head>
+<body>
+
+  <div ng-view></div>
+
+  <script src="app/app.js"></script>
+  <script src="app/controllers/productController.js"></script>
+  <div ng-if="selectedProduct.varieties && selectedProduct.varieties.length > 0">
+  <label for="varietySelect"><b>Select Variety:</b></label>
+  <select id="varietySelect" 
+        ng-model="selectedVarietyIndex" 
+        ng-options="index as getVarietyLabel(variety) for (index, variety) in selectedProduct.varieties">
+</select>
+
+<p><b>Price:</b> ₹{{selectedProduct.varieties[selectedVarietyIndex].price || selectedProduct.price}}</p>
+
+</div>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+<div class="container">
+  <button class="back-btn" ng-click="goBack()">← Back</button>
+
+  <div ng-if="selectedProduct" class="product-detail">
+    <img ng-src="{{selectedProduct.image}}" alt="{{selectedProduct.name}}">
+    <div class="info">
+      <h2>{{selectedProduct.name}}</h2>
+      <p><b>Category:</b> {{selectedProduct.category}}</p>
+      <p><b>Price:</b> ₹{{selectedProduct.price}}</p>
+      <p>{{selectedProduct.description}}</p>
+
+      <div class="detail-actions">
+        <button ng-click="addToCart(selectedProduct)">Add to Cart</button>
+        <button ng-click="toggleWish(selectedProduct)">{{ isWished(selectedProduct) ? 'Remove from Wishlist' : 'Add to Wishlist' }}</button>
+      </div>
+    </div>
+  </div>
+
+  <div ng-if="!selectedProduct">
+    <p>Product not found.</p>
+    <button ng-click="goBack()">Go Back</button>
+  </div>
+</div>

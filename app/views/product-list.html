@@ -1,0 +1,74 @@
+<div class="container">
+  <div class="banner"><img src="assets/images/cover.png" alt="Banner"></div>
+  <h1 class="title">🛒 Product Catalog</h1>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="left">
+      <input type="text" ng-model="searchText" placeholder="Search products...">
+      <select ng-model="selectedCategory">
+        <option ng-repeat="c in categories" value="{{c}}">{{c}}</option>
+      </select>
+
+      <label>Price:
+        <input type="number" ng-model="priceRange.min" min="{{minPrice}}" max="{{maxPrice}}" style="width:90px">
+        -
+        <input type="number" ng-model="priceRange.max" min="{{minPrice}}" max="{{maxPrice}}" style="width:90px">
+      </label>
+    </div>
+
+    <div class="right">
+      <select ng-model="sortOption">
+        <option value="">Default</option>
+        <option value="price_asc">Price: Low → High</option>
+        <option value="price_desc">Price: High → Low</option>
+        <option value="newest">Newest</option>
+        <option value="popularity">Popularity</option>
+      </select>
+
+      <div class="cart-summary">
+        <button ng-click="openQuickView({id:0,name:'Cart Placeholder',price:0})" style="display:none">Cart</button>
+        <span>Cart: {{cart.length}} items — ₹{{cartTotal()}}</span>
+        <button ng-click="cart=[]; saveCart();">Clear Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="product-grid">
+    <div class="product-card"
+         ng-repeat="product in products | filter:searchFilterObj | filter:categoryFilter | filter:priceFilter | orderBy:sortFunction"
+         ng-click="viewDetails(product)">
+      <img ng-src="{{product.image || 'https://via.placeholder.com/120'}}" alt="{{product.name}}">
+      <h3>{{product.name}}</h3>
+      <p class="cat">{{product.category}}</p>
+      <p class="price">₹{{product.price}}</p>
+
+      <div class="card-actions">
+        <button ng-click="$event.stopPropagation(); addToCart(product)">Add to cart</button>
+        <button ng-click="$event.stopPropagation(); toggleWish(product)">{{ isWished(product) ? '♥' : '♡' }}</button>
+        <button ng-click="$event.stopPropagation(); openQuickView(product, $event)">Quick view</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick View Modal -->
+<div class="modal" ng-if="quickViewProduct">
+  <div class="modal-backdrop" ng-click="closeQuickView()"></div>
+  <div class="modal-content">
+    <button class="close-btn" ng-click="closeQuickView()">✕</button>
+    <img ng-src="{{quickViewProduct.image}}" alt="{{quickViewProduct.name}}">
+    <div class="modal-info">
+      <h2>{{quickViewProduct.name}}</h2>
+      <p><b>Category:</b> {{quickViewProduct.category}}</p>
+      <p>{{quickViewProduct.description}}</p>
+      <p><b>Price:</b> ₹{{quickViewProduct.price}}</p>
+      <label>Qty: <input type="number" ng-model="quickViewQty" min="1" style="width:70px"></label>
+      <div class="modal-actions">
+        <button ng-click="addQuickViewToCart()">Add to cart</button>
+        <button ng-click="toggleWish(quickViewProduct)">{{ isWished(quickViewProduct) ? 'Remove from Wishlist' : 'Add to Wishlist' }}</button>
+      </div>
+    </div>
+  </div>
+</div>
